@@ -22,9 +22,10 @@
   "author": "notdeltaxd",
   "license": "Apache-2.0",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/index.js",
+    "start": "node dist/server.js",
+    "deploy": "wrangler deploy",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "lint": "tsc --noEmit",
@@ -40,6 +41,7 @@
     "prettier": "^3.6.2",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.8"
+    "vitest": "^4.0.8",
+    "wrangler": "^4.176.2"
   }
 }
