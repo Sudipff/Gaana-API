@@ -33,7 +33,8 @@ if (!process.env.VERCEL) {
   serve(
     {
       fetch: app.fetch,
-      port
+      port,
+      hostname: '0.0.0.0'
     },
     (info) => {
       showBanner(info.port)

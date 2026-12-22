@@ -20,7 +20,7 @@ export const sendSuccess = <T>(
   ctx: Context,
   data: T,
   statusCode: number = HTTP_STATUS.OK
-) => {
+): Response => {
   return ctx.json(
     {
       success: true,
@@ -48,7 +48,7 @@ export const sendError = (
   statusCode: number = HTTP_STATUS.INTERNAL_SERVER_ERROR,
   code: string = 'INTERNAL_SERVER_ERROR',
   requestId: string = 'UNKNOWN'
-) => {
+): Response => {
   return ctx.json(
     {
       success: false,

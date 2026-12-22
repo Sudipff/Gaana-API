@@ -4,6 +4,10 @@
  * @module index
  */
 
+import { realpathSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 import { applyCommonMiddleware, authMiddleware } from './middleware/index.js'
 import router from './routes/index.js'
@@ -118,9 +122,30 @@ app.notFound((ctx) => {
   )
 })
 
-// Show banner on startup
-if (process.env.VERCEL || (import.meta as any).main) {
+const isMainModule = (() => {
+  if (!process.argv[1]) return false
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
+  } catch {
+    return import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+  }
+})()
+
+// Start Node.js server or show banner on startup
+if (process.env.VERCEL) {
   showBanner()
+} else if (isMainModule) {
+  const port = parseInt(process.env.PORT || '3000', 10)
+  serve(
+    {
+      fetch: app.fetch,
+      port,
+      hostname: '0.0.0.0'
+    },
+    (info) => {
+      showBanner(info.port)
+    }
+  )
 }
 
 export default app
